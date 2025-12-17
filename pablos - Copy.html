@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pablo's Barbershop | Premium Cuts & Classic Style</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            position: relative;
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1600&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(194, 143, 69, 0.1) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .logo {
+            font-size: 5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #d4af37 0%, #f4e4a6 50%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            color: #c8c8c8;
+            margin-bottom: 2rem;
+            letter-spacing: 3px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: linear-gradient(135deg, #d4af37 0%, #c9a02d 100%);
+            color: #000;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5);
+        }
+
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #d4af37 0%, #fff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: all 0.4s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 2px solid #d4af37;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.3);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-name {
+            font-size: 1.5rem;
+            color: #d4af37;
+            margin-bottom: 1rem;
+        }
+
+        .service-price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-description {
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        .about {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d1810 100%);
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.2rem;
+            line-height: 2;
+            color: #ccc;
+        }
+
+        .highlight {
+            color: #d4af37;
+            font-weight: bold;
+        }
+
+        .hours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .hours-item {
+            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid #d4af37;
+        }
+
+        .day {
+            color: #d4af37;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .time {
+            color: #fff;
+            font-size: 1.1rem;
+        }
+
+        .contact {
+            background: #0a0a0a;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            border-radius: 20px;
+            border: 2px solid #d4af37;
+            min-width: 250px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.3);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-label {
+            color: #d4af37;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-detail {
+            color: #fff;
+            font-size: 1.2rem;
+        }
+
+        .contact-detail a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-detail a:hover {
+            color: #d4af37;
+        }
+
+        .testimonials {
+            background: #1a1a1a;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid #d4af37;
+        }
+
+        .testimonial-text {
+            color: #ccc;
+            font-style: italic;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            color: #d4af37;
+            font-weight: bold;
+        }
+
+        .stars {
+            color: #d4af37;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer {
+            background: #000;
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+        }
+
+        .scissors {
+            display: inline-block;
+            animation: rotate 4s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 3rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .tagline {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="hero-content">
+            <div class="logo">PABLO'S</div>
+            <div class="tagline">BARBERSHOP</div>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem; color: #aaa;">Get The Ultimate Experience</p>
+            <a href="tel:4357134333" class="cta-button">CALL NOW: (520) 560-4865</a>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">Experience the Difference</h2>
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600&q=80" alt="Classic Barber Chair">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&q=80" alt="Professional Haircut">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&q=80" alt="Straight Razor Shave">
+            </div>
+        </div>
+    </div>
+
+    <div class="section" id="services">
+        <h2 class="section-title">Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">✂️</div>
+                <div class="service-name">Haircut</div>
+                <div class="service-price">Starting at $20</div>
+                <p class="service-description">Professional haircut tailored to your style. Our skilled barbers deliver precision cuts that leave you looking sharp.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🪒</div>
+                <div class="service-name">Straight Razor Shave</div>
+                <div class="service-price">Premium Service</div>
+                <p class="service-description">Experience the luxury of a traditional straight razor shave with hot towel treatment.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💈</div>
+                <div class="service-name">Beard Trim & Shape</div>
+                <div class="service-price">Expert Grooming</div>
+                <p class="service-description">Keep your beard looking its best with professional trimming and shaping services.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🎨</div>
+                <div class="service-name">Hair Color Services</div>
+                <div class="service-price">Custom Pricing</div>
+                <p class="service-description">We specialize in colors and offer professional hair coloring services for all styles.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">👥</div>
+                <div class="service-name">Women's Cuts</div>
+                <div class="service-price">Full Service</div>
+                <p class="service-description">Quality haircuts and styling services for women in a welcoming atmosphere.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">👶</div>
+                <div class="service-name">Kids Cuts</div>
+                <div class="service-price">Family Friendly</div>
+                <p class="service-description">Gentle and patient haircuts for children of all ages in a comfortable setting.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section about" id="about">
+        <h2 class="section-title">About Pablo's</h2>
+        <div class="about-content">
+            <p>Welcome to <span class="highlight">Pablo's Barbershop</span>, proudly serving since 2004. We are a family-owned establishment that combines traditional barbering techniques with modern style to deliver exceptional grooming experiences.</p>
+            <p style="margin-top: 1.5rem;">Our skilled team, including master barbers <span class="highlight">Miguel, Victor, and Carmen</span>, are dedicated to providing personalized service that keeps our clients coming back. We remember your preferences, your style, and what matters to you.</p>
+            <p style="margin-top: 1.5rem;">At Pablo's, we're more than just a barbershop—we're a community hub where quality service meets genuine hospitality. Come experience why we're known as the best barbershop in Cache Valley.</p>
+        </div>
+    </div>
+
+    <div class="section testimonials">
+        <h2 class="section-title">What Our Clients Say</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"I've been coming here for about five years, and I'm always happy. They remember me, everything we talk about, and how I like my hair cut."</p>
+                <p class="testimonial-author">— Loyal Customer</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"Pablo's is our preferred barbershop, hands down the best barbershop in Cache Valley. The quality of service is top-notch, and the atmosphere is always welcoming."</p>
+                <p class="testimonial-author">— Luis H.</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"Miguel gives the best cuts in Logan, no competition comes close. Just ask what type of cut you want, and he always delivers!"</p>
+                <p class="testimonial-author">— Satisfied Client</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section" id="hours">
+        <h2 class="section-title">Hours of Operation</h2>
+        <div class="hours-grid">
+            <div class="hours-item">
+                <div class="day">Monday</div>
+                <div class="time">10:00 AM - 6:00 PM</div>
+            </div>
+            <div class="hours-item">
+                <div class="day">Tuesday</div>
+                <div class="time">10:00 AM - 6:00 PM</div>
+            </div>
+            <div class="hours-item">
+                <div class="day">Wednesday</div>
+                <div class="time">10:00 AM - 6:00 PM</div>
+            </div>
+            <div class="hours-item">
+                <div class="day">Thursday</div>
+                <div class="time">9:30 AM - 6:00 PM</div>
+            </div>
+            <div class="hours-item">
+                <div class="day">Friday</div>
+                <div class="time">9:30 AM - 6:00 PM</div>
+            </div>
+            <div class="hours-item">
+                <div class="day">Saturday</div>
+                <div class="time">9:30 AM - 6:00 PM</div>
+            </div>
+            <div class="hours-item">
+                <div class="day">Sunday</div>
+                <div class="time">10:00 AM - 3:00 PM</div>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 2rem; color: #d4af37; font-size: 1.2rem;">Walk-ins Welcome!</p>
+    </div>
+
+    <div class="section contact" id="contact">
+        <h2 class="section-title">Visit Us Today</h2>
+        <div class="contact-info">
+            <div class="contact-item">
+                <div class="contact-icon">📍</div>
+                <div class="contact-label">Location</div>
+                <div class="contact-detail">
+                    <a>
+                        1307 N Pinal Ave, </br> Casa Grande, AZ
+                    </a>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">📞</div>
+                <div class="contact-label">Phone</div>
+                <div class="contact-detail">
+                    <a href="tel:4357134333">(520) 560-4865</a>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">💳</div>
+                <div class="contact-label">Payment</div>
+                <div class="contact-detail">Credit Cards<br>Apple Pay Accepted</div>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 3rem; color: #aaa; font-size: 1.1rem;">
+            🅿️ Free Wi-Fi Available | ♿ Wheelchair Accessible | 🚴 Bike Parking
+        </p>
+    </div>
+
+    <div class="footer">
+        <p><span class="scissors">✂️</span> © 2025 Pablo's Barbershop. All rights reserved. <span class="scissors">✂️</span></p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Family-Owned & Latino-Owned Business | Serving Since 2024</p>
+    </div>
+</body>
+</html>
